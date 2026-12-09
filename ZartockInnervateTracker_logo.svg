@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- Wobbles every edge a little, so lines look inked by hand -->
+    <filter id="handDrawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Paper/paint grain laid over the whole icon -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0 0 0 -0.25"/>
+    </filter>
+    <filter id="blotches" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.75  0 0 0 0 0.9  1.6 0 0 0 -0.75"/>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+
+    <path id="drop" d="M256 108 C292 168 340 218 340 290 C340 342 302 380 256 380 C210 380 172 342 172 290 C172 218 220 168 256 108 Z"/>
+    <clipPath id="inDrop">
+      <use href="#drop"/>
+    </clipPath>
+    <clipPath id="inFrame">
+      <rect x="36" y="36" width="440" height="440"/>
+    </clipPath>
+  </defs>
+
+  <!-- Frame: flat tones, worn rather than polished -->
+  <rect width="512" height="512" fill="#120a06"/>
+  <rect x="7" y="7" width="498" height="498" fill="#9c7430"/>
+  <path d="M7 7 H505 L476 36 H36 V476 L7 505 Z" fill="#d2a850"/>
+  <path d="M505 505 H7 L36 476 H476 V36 L505 7 Z" fill="#5f4217"/>
+  <path d="M14 14 H300 M14 14 V210" stroke="#f0d68c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- nicks and scratches -->
+  <g stroke="#3a260c" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M140 13 l8 13"/>
+    <path d="M356 16 l-5 11 M364 14 l-3 8"/>
+    <path d="M16 296 l12 6"/>
+    <path d="M490 182 l-9 9"/>
+    <path d="M246 488 l7 10 M258 490 l3 6"/>
+    <path d="M491 420 l-10 4"/>
+  </g>
+  <rect x="32" y="32" width="448" height="448" fill="#120a06"/>
+
+  <!-- Backdrop: night-time forest green with a few loose brush strokes -->
+  <rect x="36" y="36" width="440" height="440" fill="#0c1d1c"/>
+  <g clip-path="url(#inFrame)">
+    <g filter="url(#handDrawn)">
+      <path d="M36 372 C108 338 192 384 266 354 C344 324 410 362 476 336 V476 H36 Z" fill="#12302a"/>
+      <path d="M36 430 C116 406 206 446 292 420 C370 396 430 430 476 412 V476 H36 Z" fill="#1a4636"/>
+      <path d="M60 98 C104 86 138 94 180 82" stroke="#14302c" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M344 88 C388 80 420 90 458 78" stroke="#14302c" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M62 300 C108 290 138 296 178 286" stroke="#071412" stroke-width="10" fill="none" stroke-linecap="round"/>
+    </g>
+    <rect x="36" y="36" width="440" height="440" filter="url(#blotches)" opacity="0.16"/>
+
+    <!-- Glow behind the drop -->
+    <circle cx="256" cy="282" r="118" fill="#3d8fd6" opacity="0.45" filter="url(#softGlow)"/>
+
+    <g filter="url(#handDrawn)" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Cooldown ring: the dark part still to go, the bright part done -->
+      <circle cx="256" cy="262" r="176" fill="none" stroke="#071412" stroke-width="26"/>
+      <circle cx="256" cy="262" r="176" fill="none" stroke="#2a3f3a" stroke-width="16"/>
+      <path d="M256 86 A176 176 0 0 1 418 330" fill="none" stroke="#120a06" stroke-width="26"/>
+      <path d="M256 86 A176 176 0 0 1 418 330" fill="none" stroke="#5fc0e8" stroke-width="16"/>
+      <path d="M262 90 A170 170 0 0 1 380 148" fill="none" stroke="#c9f0ff" stroke-width="5"/>
+      <!-- tick at the sweep's leading edge -->
+      <path d="M404 322 L438 338" stroke="#c9f0ff" stroke-width="7" fill="none"/>
+
+      <!-- Mana drop -->
+      <g transform="rotate(-4 256 256)" stroke="#120a06">
+        <use href="#drop" fill="#1f5fa8" stroke-width="9"/>
+        <g clip-path="url(#inDrop)" stroke="none">
+          <path d="M256 108 C276 168 312 230 300 300 C290 350 260 372 230 380 H340 V108 Z" fill="#17467e"/>
+          <path d="M172 300 C210 290 230 316 262 306 C296 296 316 312 340 304 V380 H172 Z" fill="#123866"/>
+          <path d="M172 300 C210 290 230 316 262 306 C296 296 316 312 340 304 V314 C314 322 294 308 262 318 C228 328 208 302 172 312 Z" fill="#5fa8e6"/>
+        </g>
+        <use href="#drop" fill="none" stroke-width="9"/>
+        <!-- highlights -->
+        <path d="M222 206 C206 232 198 258 200 290" fill="none" stroke="#c9f0ff" stroke-width="10"/>
+        <path d="M204 312 l3 12" fill="none" stroke="#c9f0ff" stroke-width="7"/>
+      </g>
+
+      <!-- Leaf curling up around the drop -->
+      <g stroke="#120a06">
+        <path d="M150 412 C170 370 178 330 214 312 C252 294 296 318 304 354 C264 340 230 352 204 380 C186 398 170 410 150 412 Z" fill="#4f9a3a" stroke-width="8"/>
+        <path d="M214 312 C252 294 296 318 304 354 C272 336 240 334 212 346 C222 330 226 320 214 312 Z" fill="#7cc256" stroke="none"/>
+        <path d="M156 406 C196 372 238 348 296 350" fill="none" stroke="#2c5a22" stroke-width="5"/>
+        <path d="M206 372 l-6 -20 M236 356 l-4 -18 M266 350 l2 -16" fill="none" stroke="#2c5a22" stroke-width="4"/>
+        <!-- stem -->
+        <path d="M150 412 C140 424 132 434 118 440" fill="none" stroke-width="12"/>
+        <path d="M150 412 C140 424 132 434 118 440" fill="none" stroke="#6b4a22" stroke-width="5"/>
+      </g>
+
+      <!-- Loose motes of light, uneven on purpose -->
+      <g fill="#9ee0ff" stroke="none">
+        <path d="M110 170 l8 -5 l3 8 l-8 4 z"/>
+        <path d="M146 120 l5 -2 l1 6 l-5 1 z"/>
+        <path d="M402 200 l6 1 l-2 6 l-5 -2 z"/>
+        <path d="M372 398 l8 -3 l1 8 l-7 2 z"/>
+        <path d="M94 262 l4 -3 l3 5 l-5 3 z"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Grain over everything -->
+  <rect width="512" height="512" filter="url(#grain)" opacity="0.22"/>
+</svg>

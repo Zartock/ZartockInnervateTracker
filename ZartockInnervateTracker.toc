@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: Zartock Innervate Tracker
+## Notes: Shows the druids in your group and whether their Innervate is ready or how long until it is. /zit unlock to move it.
+## Version: 0.1.0
+## SavedVariables: ZartockInnervateTrackerDB
+
+Core.lua
